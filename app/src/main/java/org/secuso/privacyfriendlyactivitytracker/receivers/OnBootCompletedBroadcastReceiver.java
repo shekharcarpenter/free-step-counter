@@ -25,6 +25,7 @@ import android.preference.PreferenceManager;
 
 import org.secuso.privacyfriendlyactivitytracker.R;
 import org.secuso.privacyfriendlyactivitytracker.utils.StepDetectionServiceHelper;
+import org.secuso.privacyfriendlyactivitytracker.utils.WaterReminderScheduler;
 
 /**
  * Receives the on boot complete broadcast and starts
@@ -37,6 +38,8 @@ public class OnBootCompletedBroadcastReceiver extends BroadcastReceiver {
     public void onReceive(Context context, Intent intent) {
         // start step detection
         StepDetectionServiceHelper.startAllIfEnabled(context);
+        // reschedule 10-min water reminders (10 AM - 8 PM) if enabled
+        WaterReminderScheduler.scheduleIfEnabled(context);
         // reset hardware step count since last reboot
         SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(context);
         SharedPreferences.Editor editor = sharedPref.edit();

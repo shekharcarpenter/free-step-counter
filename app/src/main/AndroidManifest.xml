@@ -186,6 +186,9 @@
         </receiver>
 
         <receiver android:name="org.secuso.privacyfriendlyactivitytracker.receivers.MotivationAlertReceiver" />
+        <receiver
+            android:name="org.secuso.privacyfriendlyactivitytracker.receivers.WaterReminderReceiver"
+            android:exported="false" />
 
         <service android:name="org.secuso.privacyfriendlyactivitytracker.services.MovementSpeedService"
             android:foregroundServiceType="health"

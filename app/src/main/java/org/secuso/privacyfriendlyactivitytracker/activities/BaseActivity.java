@@ -158,14 +158,33 @@ public class BaseActivity extends PermissionRequestActivity implements OnNavigat
 
         switch (itemId) {
             case R.id.menu_home:
-                //Fragment fragment = new MainFragment();
-
-                //FragmentManager fragmentManager = getSupportFragmentManager();
-                //fragmentManager.beginTransaction().replace(R.id.content_frame, fragment).addToBackStack(null).commit();
-                intent = new Intent(this, MainActivity.class);
-                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(intent);
-
+                if (this instanceof MainActivity) {
+                    ((MainActivity) this).openStepsHomePage();
+                } else {
+                    intent = new Intent(this, MainActivity.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                    startActivity(intent);
+                }
+                break;
+            case R.id.menu_drink_water:
+                if (this instanceof MainActivity) {
+                    ((MainActivity) this).openDrinkWaterPage();
+                } else {
+                    intent = new Intent(this, MainActivity.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                    intent.putExtra(org.secuso.privacyfriendlyactivitytracker.receivers.WaterReminderReceiver.EXTRA_OPEN_WATER_PAGE, true);
+                    startActivity(intent);
+                }
+                break;
+            case R.id.menu_reports:
+                if (this instanceof MainActivity) {
+                    ((MainActivity) this).openReportsPage();
+                } else {
+                    intent = new Intent(this, MainActivity.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                    intent.putExtra(MainActivity.EXTRA_OPEN_REPORTS_PAGE, true);
+                    startActivity(intent);
+                }
                 break;
             case R.id.menu_training:
                 intent = new Intent(this, TrainingOverviewActivity.class);
